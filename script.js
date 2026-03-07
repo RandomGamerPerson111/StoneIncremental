@@ -10,17 +10,17 @@ let temp3 = 0
 const baseplayer = {
   Stone: new Decimal(0),
   SPS: new Decimal(0),
-  Magma: 0,
-  MagmaToGain: 0,
+  Magma: new Decimal(0),
+  MagmaToGain: new Decimal(0),
   MagmaUnlocked: 0,
-  CStone: 0,
-  CSG: 0,
+  CStone: new Decimal(0),
+  CSG: new Decimal(0),
   CSU: 0,
   MineTier: 0,
   MTU: 0,
   LavaUnlocked: 0,
-  Lava: 0,
-  LPS: 0,
+  Lava: new Decimal(0),
+  LPS: new Decimal(0),
   MTR: 0, //mine tier requirements
   FM: new Decimal(1),
   FS: new Decimal(0),
@@ -90,17 +90,17 @@ function increaseSPS() {
 
 function magmareset() {
   if (player.MagmaToGain === 0) {return;}
-  player.Magma += player.MagmaToGain
+  player.Magma = player.Magma.add(player.MagmaToGain)
   player.SPS = new Decimal(0)
   player.Stone = new Decimal(0)
-  player.Lava = 0
+  player.Lava = new Decimal(0)
 }
 
 function compressreset() {
   if (player.CSU === 0 || player.CSG === 0) {return;}
   player.Stone = new Decimal(0)
   player.SPS = new Decimal(0)
-  player.CStone += player.CSG
+  player.CStone = player.CStone.add(player.CSG)
 }
 
 function tierreset() {
@@ -109,15 +109,15 @@ function tierreset() {
 		player.MineTier += 1
 		player.Stone = new Decimal(0)
 		player.SPS = new Decimal(0)
-		player.Magma = 0
-		player.CStone = 0
+		player.Magma = new Decimal(0)
+		player.CStone = new Decimal(0)
 		player.MagmaUnlocked = 0
-		player.SB.Uno.Amount = 0
-		player.SB.Dos.Amount = 0
-		player.SB.Tres.Amount = 0
-		player.SB.Quatro.Amount = 0
+		player.SB.Uno.Amount = new Decimal(0)
+		player.SB.Dos.Amount = new Decimal(0)
+		player.SB.Tres.Amount = new Decimal(0)
+		player.SB.Quatro.Amount = new Decimal(0)
 		player.CSU = 0
-	    player.Lava = 0
+	    player.Lava = new Decimal(0)
 	}
 }
 
@@ -216,25 +216,25 @@ function runchecks() {
 function buystonebuyable(n) {
 	if (n === 1) {
 		if (player.Stone.gte(new Decimal(player.SB.Uno.Cost))) {
-		  player.SB.Uno.Amount = player.SB.Uno.Amount.plus(1)
+		  player.SB.Uno.Amount = player.SB.Uno.Amount.add(new Decimal(1))
 		  player.Stone = player.Stone.minus(new Decimal(player.SB.Uno.Cost))
 		}
 	}
 	else if (n === 2) {
         if (player.Stone.gte(new Decimal(player.SB.Dos.Cost)) && player.SB.Dos.Amount < 9) {
-		  player.SB.Dos.Amount = player.SB.Dos.Amount.plus(1)
+		  player.SB.Dos.Amount = player.SB.Dos.Amount.add(new Decimal(1))
 		  player.Stone = player.Stone.minus(new Decimal(player.SB.Dos.Cost))
 		}
 	}
 	else if (n === 3) {
 		if (player.Stone.gte(new Decimal(player.SB.Tres.Cost))) {
-		  player.SB.Tres.Amount = player.SB.Tres.Amount.plus(1)
+		  player.SB.Tres.Amount = player.SB.Tres.Amount.add(new Decimal(1))
 		  player.Stone = player.Stone.minus(new Decimal(player.SB.Tres.Cost))
 		}
 	}
 	else if (n === 4) {
 		if (player.Stone.gte(new Decimal(player.SB.Quatro.Cost)) && player.SB.Quatro.Amount < 5) {
-		  player.SB.Quatro.Amount = player.SB.Quatro.Amount.plus(1)
+		  player.SB.Quatro.Amount = player.SB.Quatro.Amount.add(new Decimal(1))
 		  player.Stone = player.Stone.minus(new Decimal(player.SB.Quatro.Cost))
 		}
 	}
@@ -248,7 +248,7 @@ function update() {
 	  player.StMlt.MT = new Decimal(1)
 	  player.MgMlt.MT = new Decimal(1)
 	  player.CSMlt.MT = new Decimal(1)
-	  player.MTR = "50K stone and 20 magma"
+	  player.MTR = "25K stone and 20 magma"
 	  document.getElementById("MT0").style.display = 'inline'
 	  document.getElementById("MT1").style.display = 'none'
 	  document.getElementById("MT2").style.display = 'none'
@@ -256,6 +256,7 @@ function update() {
 	  document.getElementById("MT4").style.display = 'none'
 	  document.getElementById('MT1SU').style.display = 'none'
 	  document.getElementById('MT2SU').style.display = 'none'
+	  document.getElementById('FractalTab').style.display = 'none'
 	  break;
 	case 1:
 	  player.StMlt.MT = new Decimal(10)
@@ -269,6 +270,7 @@ function update() {
 	  document.getElementById("MT4").style.display = 'none'
 	  document.getElementById('MT1SU').style.display = 'block'
    	  document.getElementById('MT2SU').style.display = 'none'
+	  document.getElementById('FractalTab').style.display = 'none'
 	  break;
     case 2:
 	  player.StMlt.MT = new Decimal(100)
@@ -282,6 +284,7 @@ function update() {
 	  document.getElementById("MT4").style.display = 'none'
 	  document.getElementById('MT1SU').style.display = 'block'
 	  document.getElementById('MT2SU').style.display = 'block'
+	  document.getElementById('FractalTab').style.display = 'none'
 	  break;
     case 3:
 	  player.StMlt.MT = new Decimal(1000)
@@ -295,6 +298,7 @@ function update() {
 	  document.getElementById("MT4").style.display = 'none'
 	  document.getElementById('MT1SU').style.display = 'block'
 	  document.getElementById('MT2SU').style.display = 'block'
+	  document.getElementById('FractalTab').style.display = 'none'
 	  break;
 	case 4:
 	  player.StMlt.MT = new Decimal(10000)
@@ -308,6 +312,7 @@ function update() {
 	  document.getElementById("MT4").style.display = 'inline'
 	  document.getElementById('MT1SU').style.display = 'block'
 	  document.getElementById('MT2SU').style.display = 'block'
+	  document.getElementById('FractalTab').style.display = 'inline'
 	  break;
 	
 
@@ -318,7 +323,7 @@ function update() {
   player.StMlt.CStone = new Decimal(Math.log(player.CStone + 1)).plus(1)
   
   player.CSG = player.Stone.div(player.CSMlt.Req).times(player.CSMlt.Total).floor()
-  if ((player.Stone).gte(100)) {player.MagmaToGain = (((player.Stone.div(250)).sqrt()).times(player.MgMlt.Total)).floor().toNumber()} else {player.MagmaToGain = 0}
+  if ((player.Stone).gte(100)) {player.MagmaToGain = (((player.Stone.div(250)).sqrt()).times(player.MgMlt.Total)).floor()} else {player.MagmaToGain = new Decimal(0)}
 
 
   player.FStoGain = affordgeosxpupg(player.FM, player.FS, player.FsMlt.Rate, player.FsMlt.Base, new Decimal(1), new Decimal(1))
@@ -355,7 +360,7 @@ function update() {
   player.FsMlt.Rate = new Decimal(1).plus(player.FCboost)
   player.FsMlt.Base = new Decimal(1).plus(player.FCboost)
 
-  if (player.LavaUnlocked === 1) {player.Magma += new Decimal(player.MagmaToGain).times(player.MgMlt.MPSP).div(100).toNumber()}
+  if (player.LavaUnlocked === 1) {player.Magma = player.Magma.add(new Decimal(player.MagmaToGain).times(player.MgMlt.MPSP).div(100))}
 
 
 	
@@ -400,12 +405,12 @@ document.addEventListener('keydown', function(event) {
 	else {document.getElementById('Hs4').textContent = 'Doubles autoclick rate, cost:'; document.getElementById('SU4S').style.display = 'inline'}
 
 
-  player.LPS = Math.floor(Math.cbrt(player.Magma))
+  player.LPS = player.Magma.root(3).floor()
 
 
 	
   player.Stone = player.Stone.plus(player.SPS.div(1000/updateinterval))
-  if (player.LavaUnlocked === 1) {player.Lava += player.LPS/(1000/updateinterval)}
+  if (player.LavaUnlocked === 1) {player.Lava = player.Lava.add(player.LPS.div(1000/updateinterval))}
 
   
   document.getElementById("stone").textContent = decformat(player.Stone) || "Error stone didn't load"
@@ -437,11 +442,11 @@ document.addEventListener('keydown', function(event) {
 
   
   if (player.MagmaToGain === 0) {document.getElementById("magmareset").textContent = "You need 250 stone to reset" || "Error MagmaGain didn't load"}
-  else {document.getElementById("magmareset").textContent = "Reset for " + decformat(new Decimal(player.MagmaToGain)) + " magma" || "Error MagmaGain didn't load"}
+  else {document.getElementById("magmareset").textContent = "Reset for " + decformat(player.MagmaToGain) + " magma" || "Error MagmaGain didn't load"}
   if (player.CSG.eq(0)) {document.getElementById("CSbtn").textContent = "You need " + decformat(player.CSMlt.Req) + " stone to compress stone" || "Error CS didn't load"}
   else {document.getElementById("CSbtn").textContent = "Compress " + decformat(player.Stone) + " stone into " + decformat(player.CSG) + " compressed stone"|| "Error CS didn't load"}
   if (player.MineTier === 4) {document.getElementById("tierreset").textContent = "Max tier reached"}
-  else if ((player.MineTier === 0 && player.Stone.gte(25000) && player.Magma >= 15) || (player.MineTier === 1 && player.Stone.gte(1e8) && player.Magma >= 1e3) || (player.MineTier === 2 && player.Stone.gte(1e11) && player.Magma >= 1e6) || (player.MineTier === 3 && player.Stone.gte(1e16) && player.Magma >= 1e11)) {document.getElementById("tierreset").textContent ="Reset to increse mine tier"}
+  else if ((player.MineTier === 0 && player.Stone.gte(25000) && player.Magma >= 15) || (player.MineTier === 1 && player.Stone.gte(1e9) && player.Magma >= 1e3) || (player.MineTier === 2 && player.Stone.gte(1e12) && player.Magma >= 1e7) || (player.MineTier === 3 && player.Stone.gte(1e16) && player.Magma >= 1e12)) {document.getElementById("tierreset").textContent ="Reset to increse mine tier"}
   else {document.getElementById("tierreset").textContent = "You need " + player.MTR + " to reset"}
   if (player.FStoGain.eq(0)) {document.getElementById("FSbutton").textContent = "You need "+ decformat(costgeosxpupg(new Decimal(1), player.FS, player.FsMlt.Rate, player.FsMlt.Base, new Decimal(1), new Decimal(1))) +" fractal matter to gain fractal shards"}
   else {document.getElementById("FSbutton").textContent = "You can buy " +decformat(player.FStoGain)+ " FS for /" +decformat(player.FScost)+ " FM"}
